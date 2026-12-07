@@ -1,0 +1,16 @@
+{
+  "places": [
+    { "icon": "🏞️", "q": "Holta Canyon Gramsh",
+      "name": { "en": "Holta Canyon", "sq": "Kanioni i Holtës" },
+      "desc": { "en": "A 3 km canyon carved by the Holta River, with cliffs up to 350 m high that narrow to about 10 m at the exit. Great for walks and photos.", "sq": "Një kanion 3 km i gjatë i formuar nga lumi Holtë, me shkëmbinj deri në 350 m të lartë, që ngushtohet në rreth 10 m në dalje. Ideal për shëtitje dhe foto." } },
+    { "icon": "🌲", "q": "Dushku Lake Gramsh",
+      "name": { "en": "Dushku Lake", "sq": "Liqeni i Dushkut" },
+      "desc": { "en": "A lake surrounded by forest, perfect for a picnic and a quiet walk.", "sq": "Një liqen i rrethuar nga pyje, ideal për piknik dhe një shëtitje të qetë." } },
+    { "icon": "⛰️", "q": "Black Lake Lenie Gramsh",
+      "name": { "en": "Black Lake", "sq": "Liqeni i Zi" },
+      "desc": { "en": "A lake of glacial origin high in the mountains, at about 1,630 m near the village of Lenie. A full day out in nature.", "sq": "Një liqen me origjinë akullnajore lart në male, në rreth 1.630 m pranë fshatit Lenie. Ideal për një ditë të plotë në natyrë." } },
+    { "icon": "💧", "q": "Banja Lake Gramsh",
+      "name": { "en": "Banja Lake", "sq": "Liqeni i Banjës" },
+      "desc": { "en": "A calm lake among green hills, known for its mineral-rich waters, with small local restaurants nearby.", "sq": "Një liqen i qetë mes kodrave të gjelbra, i njohur për ujërat e pasura me minerale, me restorante të vogla vendase aty pranë." } }
+  ]
+}

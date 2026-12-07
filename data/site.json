@@ -1,0 +1,63 @@
+{
+  "currency": "€",
+  "photos": [
+    {
+      "file": "exterior.jpg",
+      "label": {
+        "en": "The villa",
+        "sq": "Vila"
+      }
+    },
+    {
+      "file": "bedroom1.jpg",
+      "label": {
+        "en": "Bedroom 1",
+        "sq": "Dhoma e gjumit 1"
+      }
+    },
+    {
+      "file": "bedroom2.jpg",
+      "label": {
+        "en": "Bedroom 2",
+        "sq": "Dhoma e gjumit 2"
+      }
+    },
+    {
+      "file": "living.jpg",
+      "label": {
+        "en": "Living room",
+        "sq": "Dhoma e ndenjes"
+      }
+    },
+    {
+      "file": "garden.jpg",
+      "label": {
+        "en": "Garden",
+        "sq": "Kopshti"
+      }
+    },
+    {
+      "file": "balcony.jpg",
+      "label": {
+        "en": "Balcony view",
+        "sq": "Pamja nga ballkoni"
+      }
+    }
+  ],
+  "prices": {
+    "1": 50,
+    "2": 55,
+    "3": 60,
+    "4": 65
+  },
+  "openMonths": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "lekRate": 95
+}

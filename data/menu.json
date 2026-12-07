@@ -1,0 +1,13 @@
+{
+  "categories": [
+    {
+      "name": { "en": "Traditional dishes", "sq": "Gatesa tradicionale" },
+      "items": [
+        { "name": { "en": "Byrek", "sq": "Byrek" }, "desc": { "en": "Byrek with tomatoes and onions + yogurt", "sq": "Byrek me domate dhe qepë + kos" }, "price": 20, "people": "3–4", "photo": "menu-byrek.jpg" },
+        { "name": { "en": "Stuffed peppers", "sq": "Speca të mbushur" }, "desc": { "en": "Stuffed peppers with rice and ground meat + village salad", "sq": "Speca të mbushur me oriz dhe mish të grirë + sallatë fshati" }, "price": 30, "people": "3–4", "photo": "menu-peppers.jpg" },
+        { "name": { "en": "Shakshuka", "sq": "Shakshuka" }, "desc": { "en": "Shakshuka with tomatoes, pepper, cheese and eggs + tzatziki", "sq": "Shakshuka me domate, spec, djathë dhe vezë + tzatziki" }, "price": 20, "people": "3–4", "photo": "menu-shakshuka.jpg" },
+        { "name": { "en": "Traditional Albanian pasta with chicken", "sq": "Makarona tradicionale shqiptare me pulë" }, "desc": { "en": "Homemade pasta served with tender chicken + village salad", "sq": "Makarona shtëpiake me mish pule të butë + sallatë fshati" }, "price": 30, "people": "3–4", "photo": "menu-pasta.jpg" }
+      ]
+    }
+  ]
+}
