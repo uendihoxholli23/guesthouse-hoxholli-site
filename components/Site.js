@@ -76,7 +76,7 @@ export default function Site({ reviews = [], rating, count, booked = [], rate = 
       <a className="logo" href="#top">Guesthouse Hoxholli</a>
       <div className={'links' + (menuOpen ? ' open' : '')}>
         {links.map(([h, l]) => <a key={h} href={h} onClick={go}>{l}</a>)}
-        <a className="pill" href="#book" onClick={go}>{t.n_book}</a>
+        <a className="pill" href="#top" onClick={go}>{t.n_book}</a>
         <span className="lang">{['en', 'sq'].map(l => (
           <button key={l} className={lang === l ? 'on' : ''} onClick={() => { setLang(l); localStorage.setItem('lang', l); }}>{l.toUpperCase()}</button>
         ))}</span>
@@ -90,9 +90,21 @@ export default function Site({ reviews = [], rating, count, booked = [], rate = 
         <span className="chip">📍 Gramsh · Albania{rating ? ` · ★ ${rating.toFixed(1)}` : ''}</span>
         <h1>Guesthouse<br />Hoxholli</h1>
         <p>{t.h_sub}</p>
-        <div>
-          <a className="btn light" href="#book">{t.h_book}</a>
-          <X className="btn ghost" href={MAPS}>{t.h_map}</X>
+        <div className="bookbar">
+      <h2>{t.b_h}</h2><p className="muted">{t.b_p}</p>
+      <div className="form">
+        <label>{t.f_ci}<input type="date" min={today} value={ci} onChange={e => { setCi(e.target.value); if (co && co <= e.target.value) setCo(''); }} /></label>
+        <label>{t.f_co}<input type="date" min={ci || today} value={co} onChange={e => setCo(e.target.value)} /></label>
+        <label>{t.f_gu}<select value={gu} onChange={e => setGu(e.target.value)}>{['1','2','3','4'].map(n => <option key={n}>{n}</option>)}</select></label>
+        <label>{t.f_nm}<input type="text" placeholder={t.f_nmp} value={nm} onChange={e => setNm(e.target.value)} /></label>
+      </div>
+      <p className="muted" style={{ fontSize: 14, margin: '0 0 8px' }}>{t.f_max}</p>
+      {nights > 0 && !bad && !closed && <p className="total">{t.p_est}: <b>{cur}{total}</b> ({fx(total)}) · {nights} {t.p_nights}</p>}
+      {bad && <p className="warn">{t.f_na}</p>}
+      {closed && !bad && <p className="warn">{t.f_closed}</p>}
+      <X className={'btn wa' + (bad || closed ? ' off' : '')} aria-disabled={bad || closed} href={bad || closed ? '#top' : `${WA}?text=${encodeURIComponent(msg)}`}>{t.b_send}</X>
+      <p className="muted" style={{ fontSize: 14 }}>{t.b_q} <X className="ln" href={WA}>+355 68 393 0039</X></p>
+    
         </div>
         <div className="chips">{FACS.map(([i, k]) => <span key={k}>{i} {t[k + 'h']}</span>)}<span>📅 {t.p_open}</span></div>
       </div>
@@ -176,24 +188,9 @@ export default function Site({ reviews = [], rating, count, booked = [], rate = 
       </div>
     </div></section>
 
-    <section className="band" id="book"><div className="wrap" style={{ textAlign: 'center' }}>
-      <h2 className="rv">{t.b_h}</h2><p className="muted rv">{t.b_p}</p>
-      <div className="form">
-        <label>{t.f_ci}<input type="date" min={today} value={ci} onChange={e => { setCi(e.target.value); if (co && co <= e.target.value) setCo(''); }} /></label>
-        <label>{t.f_co}<input type="date" min={ci || today} value={co} onChange={e => setCo(e.target.value)} /></label>
-        <label>{t.f_gu}<select value={gu} onChange={e => setGu(e.target.value)}>{['1','2','3','4'].map(n => <option key={n}>{n}</option>)}</select></label>
-        <label>{t.f_nm}<input type="text" placeholder={t.f_nmp} value={nm} onChange={e => setNm(e.target.value)} /></label>
-      </div>
-      <p className="muted" style={{ fontSize: 14, margin: '0 0 8px' }}>{t.f_max}</p>
-      {nights > 0 && !bad && !closed && <p className="total">{t.p_est}: <b>{cur}{total}</b> ({fx(total)}) · {nights} {t.p_nights}</p>}
-      {bad && <p className="warn">{t.f_na}</p>}
-      {closed && !bad && <p className="warn">{t.f_closed}</p>}
-      <X className={'btn wa' + (bad || closed ? ' off' : '')} aria-disabled={bad || closed} href={bad || closed ? '#book' : `${WA}?text=${encodeURIComponent(msg)}`}>{t.b_send}</X>
-      <p className="muted" style={{ fontSize: 14 }}>{t.b_q} <X className="ln" href={WA}>+355 68 393 0039</X></p>
-    </div></section>
 
     <footer><div className="wrap">© {new Date().getFullYear()} Guesthouse Hoxholli · Gramsh, Albania</div></footer>
-    <X className="btn wa fab" href={`${WA}?text=${encodeURIComponent(t.m_ask)}`}>💬 WhatsApp</X>
+    <X className="btn wa fab" aria-label="WhatsApp" href={`${WA}?text=${encodeURIComponent(t.m_ask)}`}>💬 <span className="fl">WhatsApp</span></X>
 
     {lb !== null && (
       <div className="lb" onClick={() => setLb(null)}>
