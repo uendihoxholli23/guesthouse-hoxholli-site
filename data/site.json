@@ -60,5 +60,6 @@
     10
   ],
   "lekRate": 95,
-  "hero": "exterior.jpg"
+  "hero": "exterior.jpg",
+  "heroStyle": "illustration"
 }

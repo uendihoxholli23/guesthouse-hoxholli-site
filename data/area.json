@@ -11,9 +11,5 @@
       "desc": { "en": "A lake of glacial origin high in the mountains, at about 1,630 m near the village of Lenie. A full day out in nature.", "sq": "Një liqen me origjinë akullnajore lart në male, në rreth 1.630 m pranë fshatit Lenie. Ideal për një ditë të plotë në natyrë." } },
     { "icon": "💧", "q": "Banja Lake Gramsh",
       "name": { "en": "Banja Lake", "sq": "Liqeni i Banjës" },
-      "desc": { "en": "A calm lake among green hills, known for its mineral-rich waters, with small local restaurants nearby.", "sq": "Një liqen i qetë mes kodrave të gjelbra, i njohur për ujërat e pasura me minerale, me restorante të vogla vendase aty pranë." } },
-    { "icon": "♨️", "q": "Holta Springs Gramsh",
-      "name": { "en": "Holta Springs", "sq": "Burimet e Holtës" },
-      "desc": { "en": "Semi-warm natural springs (about 24°C) at the entrance to the canyon.", "sq": "Burime natyrore gjysmë të ngrohta (rreth 24°C) në hyrje të kanionit." } }
-  ]
+      "desc": { "en": "A calm lake among green hills, known for its mineral-rich waters, with small local restaurants nearby.", "sq": "Një liqen i qetë mes kodrave të gjelbra, i njohur për ujërat e pasura me minerale, me restorante të vogla vendase aty pranë." } }  ]
 }

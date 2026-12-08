@@ -22,10 +22,89 @@ function Photo({ p, i, lang, open }) {
   const label = L(p.label, lang);
   return (
     <button type="button" className={'ph rv' + (i === 0 ? ' big' : '')} onClick={() => !err && open(i)} aria-label={label}>
-      {!err && <Image src={'/photos/' + p.file} alt={label} fill sizes="(max-width:640px) 100vw, 50vw" onError={() => setErr(true)} />}
+      {!err && <Image quality={85} src={'/photos/' + p.file} alt={label} fill sizes="(max-width:640px) 100vw, 700px" onError={() => setErr(true)} />}
       <span>{label}</span>
     </button>
   );
+}
+
+function Scene({ k }) {
+  const stars = [[120,80],[260,150],[400,60],[540,130],[680,50],[820,110],[960,70],[1100,140],[1260,60],[1380,120],[1560,90],[200,260],[470,230],[760,210],[1020,200],[90,190],[1200,230],[1540,250],[610,300],[930,300]];
+  const flies = [[1060,650],[1210,610],[1560,650],[1180,700],[1000,690],[1320,545]];
+  return (<>
+    <defs>
+      <linearGradient id={'sky' + k} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0f1923" /><stop offset=".6" stopColor="#22344a" /><stop offset="1" stopColor="#3b4c5a" /></linearGradient>
+      <radialGradient id={'glow' + k} cx="82%" cy="76%" r="40%"><stop offset="0" stopColor="#f0b27a" stopOpacity=".3" /><stop offset="1" stopColor="#f0b27a" stopOpacity="0" /></radialGradient>
+      <radialGradient id={'fg' + k}><stop offset="0" stopColor="#f08a3c" stopOpacity=".5" /><stop offset="1" stopColor="#f08a3c" stopOpacity="0" /></radialGradient>
+    </defs>
+    <rect width="1600" height="900" fill={`url(#sky${k})`} />
+    <rect width="1600" height="900" fill={`url(#glow${k})`} />
+    {stars.map(([x, y], i) => <circle key={i} className="tw" style={{ animationDelay: (i * 0.37) + 's' }} cx={x} cy={y} r={i % 3 === 0 ? 2 : 1.4} fill="#fff" />)}
+    <circle cx="1500" cy="190" r="86" fill="#f4f0e4" opacity=".08" />
+    <circle cx="1500" cy="190" r="40" fill="#f4f0e4" />
+    {/* mountains */}
+    <path d="M0 600 L140 520 L260 560 L420 450 L560 540 L700 480 L820 560 L980 400 L1150 290 L1270 410 L1420 330 L1540 420 L1600 380 V900 H0Z" fill="#2b3f50" />
+    <polygon points="1150,290 1112,342 1150,328 1186,346" fill="#d5dde3" opacity=".6" />
+    <polygon points="1420,330 1392,368 1420,358 1446,372" fill="#d5dde3" opacity=".5" />
+    <path d="M820 560 L980 400 L1010 440 L930 560Z" fill="#364c5e" opacity=".7" />
+    {/* green hills */}
+    <path d="M0 700 C250 640 500 690 800 652 S1300 620 1600 660 V900 H0Z" fill="#2d5a44" />
+    <path d="M0 765 C300 715 700 765 1000 725 S1450 705 1600 745 V900 H0Z" fill="#244a38" />
+    {/* trees */}
+    <rect x="1024" y="718" width="10" height="72" fill="#3a2a22" />
+    <g fill="#1f4a35"><circle cx="1029" cy="690" r="40" /><circle cx="1005" cy="716" r="28" /><circle cx="1054" cy="714" r="30" /></g>
+    <g fill="#183a2b"><ellipse cx="1548" cy="708" rx="14" ry="64" /><ellipse cx="1524" cy="722" rx="11" ry="48" /><circle cx="1592" cy="724" r="36" /></g>
+    {/* barbecue / outdoor stove */}
+    <circle className="glowp" cx="1124" cy="766" r="90" fill={`url(#fg${k})`} />
+    <rect x="1116" y="648" width="16" height="44" fill="#5a5247" />
+    <polygon points="1092,738 1156,738 1140,690 1108,690" fill="#5a5247" />
+    <rect x="1080" y="738" width="88" height="46" fill="#6d6457" />
+    <path d="M1080 754 H1168 M1080 769 H1168 M1102 738 V754 M1130 754 V769 M1112 769 V784 M1146 738 V754" stroke="#52493c" strokeWidth="2" fill="none" />
+    <rect x="1100" y="752" width="48" height="28" rx="5" fill="#2a1a12" />
+    <path className="fire" d="M1108 780 C1112 762 1120 766 1122 752 C1128 764 1134 762 1136 772 C1140 766 1142 772 1140 780 Z" fill="#f08a3c" />
+    <path className="fire" d="M1118 780 C1121 770 1126 772 1127 764 C1131 771 1134 770 1134 780 Z" fill="#ffd27a" />
+    <path className="sm" d="M1124 646 C1110 626 1140 614 1124 590 C1116 576 1130 566 1126 552" stroke="#fff" strokeWidth="5" strokeLinecap="round" fill="none" />
+    {/* villa */}
+    <rect x="1445" y="572" width="18" height="46" fill="#6f3623" />
+    <polygon points="1255,628 1385,556 1515,628" fill="#9b4a2e" />
+    <path d="M1288 610 H1482 M1322 592 H1448 M1354 574 H1416" stroke="#7d3a24" strokeWidth="3" opacity=".6" fill="none" />
+    <rect x="1285" y="626" width="200" height="74" fill="#cfc8b6" />
+    <rect x="1265" y="700" width="240" height="82" fill="#c4bda9" />
+    <g fill="#f6c76f"><rect x="1300" y="640" width="32" height="42" /><rect x="1369" y="640" width="32" height="42" /><rect x="1438" y="640" width="32" height="42" /><rect x="1283" y="720" width="36" height="40" /><rect x="1451" y="720" width="36" height="40" /></g>
+    <g fill="#f6c76f" opacity=".14"><rect x="1294" y="634" width="44" height="54" /><rect x="1363" y="634" width="44" height="54" /><rect x="1432" y="634" width="44" height="54" /></g>
+    <rect x="1369" y="718" width="32" height="64" fill="#5b3a28" />
+    <circle cx="1394" cy="752" r="2" fill="#f6c76f" />
+    <rect x="1283" y="698" width="204" height="6" fill="#5a4a3a" />
+    <rect x="1283" y="678" width="204" height="3" fill="#5a4a3a" />
+    <path d="M1290 680 V698 M1310 680 V698 M1330 680 V698 M1350 680 V698 M1370 680 V698 M1390 680 V698 M1410 680 V698 M1430 680 V698 M1450 680 V698 M1470 680 V698" stroke="#5a4a3a" strokeWidth="3" />
+    <rect x="1255" y="778" width="260" height="6" fill="#2a2b2b" />
+    {/* the white dog */}
+    <g transform="translate(1218 774) scale(1.2)">
+      <ellipse cx="2" cy="22" rx="36" ry="5" fill="#000" opacity=".25" />
+      <path className="wag" d="M30 0 Q50 -8 46 -28" stroke="#f7f4ee" strokeWidth="7" strokeLinecap="round" fill="none" />
+      <ellipse cx="2" cy="2" rx="26" ry="20" fill="#f7f4ee" />
+      <circle cx="14" cy="6" r="17" fill="#f7f4ee" />
+      <ellipse cx="22" cy="21" rx="12" ry="5" fill="#ece8de" />
+      <rect x="-24" y="2" width="10" height="22" rx="5" fill="#f2efe6" />
+      <ellipse cx="-17" cy="-14" rx="14" ry="19" fill="#f7f4ee" />
+      <circle cx="-24" cy="-34" r="15" fill="#f7f4ee" />
+      <ellipse cx="-37" cy="-30" rx="9" ry="7" fill="#f7f4ee" />
+      <ellipse cx="-16" cy="-34" rx="6" ry="12" transform="rotate(18 -16 -34)" fill="#e6e1d6" />
+      <circle cx="-45" cy="-32" r="2.8" fill="#1d1d1b" />
+      <circle cx="-29" cy="-37" r="2" fill="#1d1d1b" />
+    </g>
+    {/* front ground and bushes */}
+    <path d="M0 822 C400 792 1100 802 1600 822 V900 H0Z" fill="#173226" />
+    <g fill="#10261c"><circle cx="1250" cy="842" r="30" /><circle cx="1302" cy="850" r="24" /><circle cx="1522" cy="846" r="34" /><circle cx="1080" cy="846" r="28" /></g>
+    {flies.map(([x, y], i) => <circle key={i} className="ff" style={{ animationDelay: (i * 1.3) + 's' }} cx={x} cy={y} r="2.4" fill="#ffe9a8" />)}
+  </>);
+}
+
+function HeroArt() {
+  return (<>
+    <svg className="herobg art desk" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><Scene k="d" /></svg>
+    <svg className="herobg art mob" viewBox="900 140 700 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><Scene k="m" /></svg>
+  </>);
 }
 
 export default function Site({ reviews = [], rating, count, booked = [], rate = site.lekRate }) {
@@ -88,7 +167,9 @@ export default function Site({ reviews = [], rating, count, booked = [], rate = 
     </nav></header>
 
     <div className="hero" id="top">
-      <Image src={'/photos/' + site.hero} alt="" fill priority sizes="100vw" className="herobg" onError={e => { e.currentTarget.style.display = 'none'; }} />
+      {site.heroStyle === 'photo' ? (
+        <Image quality={90} src={'/photos/' + site.hero} alt="" fill priority sizes="100vw" className="herobg" onError={e => { e.currentTarget.style.display = 'none'; }} />
+      ) : <HeroArt />}
       <div className="shade" />
       <div className="wrap hero-in">
         <span className="chip">📍 Gramsh · Albania{rating ? ` · ★ ${rating.toFixed(1)}` : ''}</span>
@@ -140,7 +221,7 @@ export default function Site({ reviews = [], rating, count, booked = [], rate = 
         <h2 className="rv">{t.mn_h}</h2><p className="muted rv">{t.mn_p}</p>
         <div className="dishes">{menu.categories.flatMap(c => c.items).map((it, j) => (
           <article className="dish rv" key={j}>
-            <div className="dimg">{it.photo && <Image src={'/photos/' + it.photo} alt={L(it.name, lang)} fill sizes="(max-width:640px) 100vw, 340px" />}</div>
+            <div className="dimg">{it.photo && <Image quality={85} src={'/photos/' + it.photo} alt={L(it.name, lang)} fill sizes="(max-width:640px) 100vw, 340px" />}</div>
             <div className="dbody">
               <div className="dtop"><h3>{L(it.name, lang)}</h3><span className="dpill">{cur}{it.price} · {it.people} {t.mn_ppl}</span></div>
               <p>{L(it.desc, lang)}</p>
@@ -199,7 +280,7 @@ export default function Site({ reviews = [], rating, count, booked = [], rate = 
 
     {lb !== null && (
       <div className="lb" onClick={() => setLb(null)}>
-        <Image src={'/photos/' + site.photos[lb].file} alt={L(site.photos[lb].label, lang)} width={1600} height={1200} sizes="100vw" style={{ width: 'auto', height: 'auto' }} onClick={e => { e.stopPropagation(); setLb((lb + 1) % site.photos.length); }} />
+        <Image quality={85} src={'/photos/' + site.photos[lb].file} alt={L(site.photos[lb].label, lang)} width={1600} height={1200} sizes="100vw" style={{ width: 'auto', height: 'auto' }} onClick={e => { e.stopPropagation(); setLb((lb + 1) % site.photos.length); }} />
         <span>{L(site.photos[lb].label, lang)} · {lb + 1}/{site.photos.length}</span>
       </div>
     )}
