@@ -63,6 +63,8 @@ export default function Site({ reviews = [], rating, count, booked = [], rate = 
   const nights = days.length;
   const closed = days.some(d => !site.openMonths.includes(month(d)));
   const total = days.reduce((a, d) => a + nightPrice(d, +gu), 0);
+  const fullName = nm.trim().split(/\s+/).filter(Boolean).length >= 2;
+  const blocked = bad || closed || !fullName;
   const fx = v => `≈ ${(Math.round(v * rate / 10) * 10).toLocaleString('en-US')} L`;
   const msg = `${t.m_hi}${nm ? t.m_iam + nm : ''}${t.m_want}${ci && co ? t.m_from + fmt(ci) + t.m_to + fmt(co) : ''}${t.m_for}${gu}${t.m_g}`;
   const txt = r => typeof r.text === 'string' ? r.text : (r.text[lang] || r.text.en);
@@ -72,7 +74,7 @@ export default function Site({ reviews = [], rating, count, booked = [], rate = 
   const slide = d => { const el = document.getElementById('car'); el?.scrollBy({ left: d * el.clientWidth * 0.8, behavior: 'smooth' }); };
 
   return (<>
-    <header className={'top' + (scrolled || menuOpen ? ' solid' : '')}><nav className="wrap">
+    <header className={'top' + (scrolled || menuOpen ? ' solid' : '')}><nav className="pillnav">
       <a className="logo" href="#top">Guesthouse Hoxholli</a>
       <div className={'links' + (menuOpen ? ' open' : '')}>
         {links.map(([h, l]) => <a key={h} href={h} onClick={go}>{l}</a>)}
@@ -81,28 +83,31 @@ export default function Site({ reviews = [], rating, count, booked = [], rate = 
           <button key={l} className={lang === l ? 'on' : ''} onClick={() => { setLang(l); localStorage.setItem('lang', l); }}>{l.toUpperCase()}</button>
         ))}</span>
       </div>
+      <a className="mbook" href="#top">{t.n_book}</a>
       <button className="burger" aria-label="Menu" onClick={() => setMenuOpen(o => !o)}><i /><i /><i /></button>
     </nav></header>
 
     <div className="hero" id="top">
-      <div className="blob b1" /><div className="blob b2" />
+      <Image src={'/photos/' + site.hero} alt="" fill priority sizes="100vw" className="herobg" onError={e => { e.currentTarget.style.display = 'none'; }} />
+      <div className="shade" />
       <div className="wrap hero-in">
         <span className="chip">📍 Gramsh · Albania{rating ? ` · ★ ${rating.toFixed(1)}` : ''}</span>
-        <h1>Guesthouse<br />Hoxholli</h1>
+        <h1>Guesthouse Hoxholli</h1>
         <p>{t.h_sub}</p>
         <div className="bookbar">
-      <h2>{t.b_h}</h2><p className="muted">{t.b_p}</p>
+      <h2>{t.b_h}</h2><p className="muted bp">{t.b_p}</p>
       <div className="form">
         <label>{t.f_ci}<input type="date" min={today} value={ci} onChange={e => { setCi(e.target.value); if (co && co <= e.target.value) setCo(''); }} /></label>
         <label>{t.f_co}<input type="date" min={ci || today} value={co} onChange={e => setCo(e.target.value)} /></label>
         <label>{t.f_gu}<select value={gu} onChange={e => setGu(e.target.value)}>{['1','2','3','4'].map(n => <option key={n}>{n}</option>)}</select></label>
-        <label>{t.f_nm}<input type="text" placeholder={t.f_nmp} value={nm} onChange={e => setNm(e.target.value)} /></label>
+        <label>{t.f_nm}<input type="text" required autoComplete="name" placeholder={t.f_nmp} value={nm} onChange={e => setNm(e.target.value)} /></label>
       </div>
       <p className="muted" style={{ fontSize: 14, margin: '0 0 8px' }}>{t.f_max}</p>
       {nights > 0 && !bad && !closed && <p className="total">{t.p_est}: <b>{cur}{total}</b> ({fx(total)}) · {nights} {t.p_nights}</p>}
       {bad && <p className="warn">{t.f_na}</p>}
       {closed && !bad && <p className="warn">{t.f_closed}</p>}
-      <X className={'btn wa' + (bad || closed ? ' off' : '')} aria-disabled={bad || closed} href={bad || closed ? '#top' : `${WA}?text=${encodeURIComponent(msg)}`}>{t.b_send}</X>
+      {!fullName && <p className="hint">{t.f_need}</p>}
+      <X className={'btn wa' + (blocked ? ' off' : '')} aria-disabled={blocked} href={blocked ? '#top' : `${WA}?text=${encodeURIComponent(msg)}`}>{t.b_send}</X>
       <p className="muted" style={{ fontSize: 14 }}>{t.b_q} <X className="ln" href={WA}>+355 68 393 0039</X></p>
     
         </div>
