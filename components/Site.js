@@ -63,7 +63,7 @@ function Scene({ k }) {
     <rect x="1100" y="752" width="48" height="28" rx="5" fill="#2a1a12" />
     <path className="fire" d="M1108 780 C1112 762 1120 766 1122 752 C1128 764 1134 762 1136 772 C1140 766 1142 772 1140 780 Z" fill="#f08a3c" />
     <path className="fire" d="M1118 780 C1121 770 1126 772 1127 764 C1131 771 1134 770 1134 780 Z" fill="#ffd27a" />
-    <path className="sm" d="M1124 646 C1110 626 1140 614 1124 590 C1116 576 1130 566 1126 552" stroke="#fff" strokeWidth="5" strokeLinecap="round" fill="none" />
+    <path className="smoke" d="M1124 646 C1110 626 1140 614 1124 590 C1116 576 1130 566 1126 552" stroke="#fff" strokeWidth="5" strokeLinecap="round" fill="none" />
     {/* villa */}
     <rect x="1445" y="572" width="18" height="46" fill="#6f3623" />
     <polygon points="1255,628 1385,556 1515,628" fill="#9b4a2e" />

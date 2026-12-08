@@ -184,15 +184,15 @@ section{padding:64px 0}
 /* illustration v2: villa, mountains, barbecue, white dog */
 .art.mob{display:none}
 .hero:has(.art){background:#173226}
-.sm{animation:sm 5s ease-in-out infinite}
-@keyframes sm{0%,100%{opacity:.1;transform:translateY(0)}50%{opacity:.26;transform:translateY(-8px)}}
+.smoke{animation:smoke 5s ease-in-out infinite}
+@keyframes smoke{0%,100%{opacity:.1;transform:translateY(0)}50%{opacity:.26;transform:translateY(-8px)}}
 .fire{animation:fire 1.4s ease-in-out infinite}
 @keyframes fire{50%{opacity:.7}}
 .glowp{animation:glowp 3s ease-in-out infinite}
 @keyframes glowp{50%{opacity:.07}}
 .wag{animation:wag 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 100%}
 @keyframes wag{50%{transform:rotate(16deg)}}
-@media(prefers-reduced-motion:reduce){.sm,.fire,.glowp,.wag{animation:none}}
+@media(prefers-reduced-motion:reduce){.smoke,.fire,.glowp,.wag{animation:none}}
 @media(min-width:900px){.bookbar{max-width:700px}}
 @media(max-width:640px){
   .hero:has(.art){flex-direction:column;justify-content:flex-start;align-items:stretch}
