@@ -103,8 +103,23 @@ function Scene({ k }) {
 function HeroArt() {
   return (<>
     <svg className="herobg art desk" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><Scene k="d" /></svg>
-    <svg className="herobg art mob" viewBox="900 140 700 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><Scene k="m" /></svg>
+    <svg className="herobg art mob" viewBox="900 230 700 670" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><Scene k="m" /></svg>
   </>);
+}
+
+function DateField({ label, ph, value, min, lang, onChange }) {
+  const txt = value
+    ? new Date(value + 'T00:00:00').toLocaleDateString(lang === 'sq' ? 'sq-AL' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+    : ph;
+  return (
+    <label>{label}
+      <span className={'dfield' + (value ? '' : ' empty')}>
+        <span className="dval">{txt}</span><span className="dico" aria-hidden="true">📅</span>
+        <input type="date" min={min} value={value} onChange={e => onChange(e.target.value)}
+          onClick={e => { try { e.currentTarget.showPicker?.(); } catch (_) {} }} />
+      </span>
+    </label>
+  );
 }
 
 export default function Site({ reviews = [], rating, count, booked = [], rate = site.lekRate }) {
@@ -178,12 +193,12 @@ export default function Site({ reviews = [], rating, count, booked = [], rate = 
         <div className="bookbar">
       <h2>{t.b_h}</h2><p className="muted bp">{t.b_p}</p>
       <div className="form">
-        <label>{t.f_ci}<input type="date" min={today} value={ci} onChange={e => { setCi(e.target.value); if (co && co <= e.target.value) setCo(''); }} /></label>
-        <label>{t.f_co}<input type="date" min={ci || today} value={co} onChange={e => setCo(e.target.value)} /></label>
+        <DateField label={t.f_ci} ph={t.f_pick} value={ci} min={today} lang={lang} onChange={v => { setCi(v); if (co && co <= v) setCo(''); }} />
+        <DateField label={t.f_co} ph={t.f_pick} value={co} min={ci || today} lang={lang} onChange={setCo} />
         <label>{t.f_gu}<select value={gu} onChange={e => setGu(e.target.value)}>{['1','2','3','4'].map(n => <option key={n}>{n}</option>)}</select></label>
         <label>{t.f_nm}<input type="text" required autoComplete="name" placeholder={t.f_nmp} value={nm} onChange={e => setNm(e.target.value)} /></label>
       </div>
-      <p className="muted" style={{ fontSize: 14, margin: '0 0 8px' }}>{t.f_max}</p>
+      <p className="muted" style={{ fontSize: 14, margin: '0 0 4px' }}>{t.f_max}</p>
       {nights > 0 && !bad && !closed && <p className="total">{t.p_est}: <b>{cur}{total}</b> ({fx(total)}) · {nights} {t.p_nights}</p>}
       {bad && <p className="warn">{t.f_na}</p>}
       {closed && !bad && <p className="warn">{t.f_closed}</p>}
